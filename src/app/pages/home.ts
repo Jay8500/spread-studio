@@ -42,7 +42,7 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
       <!-- Demo video -->
       <section id="demo" class="mx-auto max-w-4xl px-4 pt-16">
         <p class="eyebrow text-center">Watch first</p>
-        <h2 class="mt-2 text-center text-2xl font-extrabold sm:text-3xl">See it in 1 minute</h2>
+        <h2 class="mt-2 text-center text-2xl font-extrabold sm:text-3xl">See it in about a minute</h2>
         <div class="mt-6 overflow-hidden rounded-2xl border border-line bg-slate-900 shadow-xl">
           <video class="block aspect-video w-full" src="demo/studio-demo.webm" poster="demo/studio-demo.jpg" controls muted playsinline preload="none"></video>
         </div>
