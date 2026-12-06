@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { EXTENSION_URL, SOURCE_URL } from '../core/links';
+import { CHROME_EXTENSION_URL, EDGE_EXTENSION_URL, SOURCE_URL } from '../core/links';
 import { Icon } from '../shared/icon';
 import { SiteFooter, SiteHeader } from '../shared/site-chrome';
 
@@ -78,18 +78,25 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
           </div>
           <div class="card border-brand-3 p-5">
             <p class="text-2xl" aria-hidden="true">🧩</p>
-            <h3 class="mt-2 text-lg font-extrabold">3 · Chrome extension</h3>
+            <h3 class="mt-2 text-lg font-extrabold">3 · Browser extension</h3>
             <p class="mt-1 text-sm text-muted">One click screenshots any web page and opens it in the editor. Shortcut: <b>Alt + Shift + S</b>.</p>
             <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm">
-              <li>Open the Chrome Web Store page and click <b>Add to Chrome</b></li>
-              <li>Click the 🧩 puzzle icon → <b>pin</b> Spread Studio</li>
+              <li>Open the store page below and click <b>Get</b> (Edge) or <b>Add to Chrome</b></li>
+              <li>Click the 🧩 puzzle icon → <b>pin</b> (Chrome) or the eye icon to show it (Edge)</li>
               <li>On any page, click the icon → <b>Screenshot this page</b></li>
             </ol>
-            @if (extensionUrl) {
-              <a [href]="extensionUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm mt-4">Add to Chrome — free <svg lucideIcon="arrow-up-right" [size]="14" /></a>
-            } @else {
-              <span class="mt-4 inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Coming soon to the Chrome Web Store</span>
-            }
+            <div class="mt-4 flex flex-wrap gap-2">
+              @if (edgeUrl) {
+                <a [href]="edgeUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Get it for Edge — free <svg lucideIcon="arrow-up-right" [size]="14" /></a>
+              } @else {
+                <span class="inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Edge: coming soon</span>
+              }
+              @if (chromeUrl) {
+                <a [href]="chromeUrl" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Add to Chrome — free <svg lucideIcon="arrow-up-right" [size]="14" /></a>
+              } @else {
+                <span class="inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-xs font-bold text-muted">Chrome: coming soon</span>
+              }
+            </div>
           </div>
         </div>
       </section>
@@ -205,7 +212,8 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
   `,
 })
 export class Home {
-  protected readonly extensionUrl = EXTENSION_URL;
+  protected readonly edgeUrl = EDGE_EXTENSION_URL;
+  protected readonly chromeUrl = CHROME_EXTENSION_URL;
   protected readonly sourceUrl = SOURCE_URL;
 
   protected readonly tools = [
@@ -254,7 +262,7 @@ export class Home {
   protected readonly pro = [
     'Longer videos and more styles',
     'Ready-made templates for shops and apps',
-    'Chrome extension: one-click screenshots and recording',
+    'Browser extension extras (Edge and Chrome)',
     'Price for India and other countries in local money',
   ];
 
@@ -262,7 +270,7 @@ export class Home {
     { q: 'Is it really free?', a: 'Yes. All three tools are free with no signup. A Pro plan with extra styles is coming later — the free tools will stay free.' },
     { q: 'Do you upload my videos or pictures?', a: 'No. Everything is made inside your own browser. Nothing is sent to us or anyone else.' },
     { q: 'Does it work on my phone?', a: 'Make a Short and Pretty screenshot work on phones. Screen recording needs a laptop or desktop, because phones do not let websites record the screen — use your phone\'s own screen recorder, then make a Short from that video.' },
-    { q: 'Do I need to download anything?', a: 'No. Open the website and use it. If you want an icon, install it like an app from your browser. A Chrome extension for one-click screenshots is coming to the Chrome Web Store.' },
+    { q: 'Do I need to download anything?', a: 'No. Open the website and use it. If you want an icon, install it like an app from your browser. A browser extension for one-click screenshots is coming to the Edge and Chrome stores.' },
     { q: 'Does it work without internet?', a: 'Yes, after the first visit. Open studio.spreadapps.in once while online (or install it like an app), and it keeps working with the internet off. Offices with no internet at all can host their own copy — see "For offices and teams".' },
     { q: 'Which browser should I use?', a: 'Chrome or Edge work best. Firefox and Safari work for most things.' },
     { q: 'What file do I get?', a: 'Videos come out as MP4 where your browser supports it (newer Chrome, Edge and Safari), otherwise WebM. YouTube, Instagram, WhatsApp and LinkedIn accept both. Screenshots are PNG.' },

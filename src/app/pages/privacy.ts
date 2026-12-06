@@ -8,7 +8,7 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
     <ss-header />
     <main class="mx-auto max-w-3xl px-4 pt-8 text-[15px] leading-relaxed">
       <h1 class="text-3xl font-extrabold">Privacy</h1>
-      <p class="mt-1 text-sm text-muted">Spread Studio website and Chrome extension · Updated 6 December 2026</p>
+      <p class="mt-1 text-sm text-muted">Spread Studio website and browser extension (Edge and Chrome) · Updated 6 December 2026</p>
 
       <h2 class="mt-8 text-xl font-extrabold">The short version</h2>
       <p class="mt-2">Your videos, photos, screen recordings and screenshots <b>never leave your device</b>. Spread Studio has no server that receives them, no accounts, no tracking and no ads.</p>
@@ -21,7 +21,7 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
         <li><b>"Write to us" box:</b> only if you send a message, the text (and your email, if you choose to give it) is emailed to the Spread Apps team so we can read and reply. It is not used for anything else and is not sold or shared.</li>
       </ul>
 
-      <h2 class="mt-8 text-xl font-extrabold">The Chrome extension</h2>
+      <h2 class="mt-8 text-xl font-extrabold">The browser extension (Edge and Chrome)</h2>
       <ul class="mt-2 list-disc space-y-1.5 pl-5">
         <li>It takes a screenshot of the tab <b>only when you click its button or press its shortcut</b>.</li>
         <li>The screenshot is kept briefly in the extension's storage in your browser, handed to the Spread Studio editor page in the same browser, and then deleted (old ones are deleted after 10 minutes).</li>
