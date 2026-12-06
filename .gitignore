@@ -7,3 +7,4 @@ out-tsc/
 .env
 .env.*
 .DS_Store
+*.zip

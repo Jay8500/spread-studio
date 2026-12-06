@@ -159,11 +159,24 @@ export class Screenshot implements OnDestroy {
       const c = this.cv()?.nativeElement;
       if (c) this.render(c);
     });
+    // Spread Studio Chrome extension: it screenshots a page and hands the image over inside this browser.
+    window.addEventListener('message', this.fromExtension);
+    window.postMessage({ type: 'spread-studio:ready' }, location.origin);
   }
 
   ngOnDestroy(): void {
+    window.removeEventListener('message', this.fromExtension);
     if (this.url) URL.revokeObjectURL(this.url);
   }
+
+  private readonly fromExtension = (e: MessageEvent): void => {
+    if (e.source !== window || e.origin !== location.origin || e.data?.type !== 'spread-studio:image') return;
+    const m = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(String(e.data.dataUrl ?? ''));
+    if (!m) return;
+    const bytes = Uint8Array.from(atob(m[2]!), (ch) => ch.charCodeAt(0));
+    this.load(new File([bytes], 'screenshot.png', { type: m[1] }));
+    window.postMessage({ type: 'spread-studio:got' }, location.origin);
+  };
 
   // ---------- loading ----------
   protected onPaste(e: ClipboardEvent): void {

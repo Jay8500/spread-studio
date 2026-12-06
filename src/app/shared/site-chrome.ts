@@ -56,6 +56,8 @@ export class SiteHeader {
           <a routerLink="/short" class="font-semibold hover:text-brand">Make a Short</a>
           <a routerLink="/record" class="font-semibold hover:text-brand">Record</a>
           <a routerLink="/screenshot" class="font-semibold hover:text-brand">Screenshot</a>
+          <a routerLink="/" fragment="get" class="font-semibold hover:text-brand">Get the app</a>
+          <a routerLink="/privacy" class="font-semibold hover:text-brand">Privacy</a>
         </div>
       </div>
     </footer>

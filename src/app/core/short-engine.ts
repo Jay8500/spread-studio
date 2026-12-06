@@ -126,7 +126,12 @@ export class ShortPlayer {
     const fmt = pickVideoFormat();
     if (mode === 'export') {
       const stream = this.canvas.captureStream(30);
-      for (const t of dest.stream.getAudioTracks()) stream.addTrack(t);
+      // Only add sound when there is some: an empty audio track can make the MP4 report the wrong length.
+      const hasSound = !!spec.music || (spec.keepSound && spec.clips.some((c) => c.kind === 'video'));
+      if (hasSound) {
+        await ac.resume().catch(() => undefined);
+        for (const t of dest.stream.getAudioTracks()) stream.addTrack(t);
+      }
       rec = new MediaRecorder(stream, { mimeType: fmt.mime || undefined, videoBitsPerSecond: W * H >= 1920 * 1080 ? 8_000_000 : 5_000_000, audioBitsPerSecond: 128_000 });
       rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
     }

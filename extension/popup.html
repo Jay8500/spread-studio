@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Spread Studio</title>
+  <style>
+    body { margin: 0; width: 290px; font: 14px/1.4 system-ui, 'Segoe UI', Roboto, sans-serif; color: #0b1120; background: #fff; }
+    header { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; }
+    header img { width: 32px; height: 32px; }
+    header b { display: block; font-size: 15px; }
+    header small { color: #475569; font-size: 11px; }
+    main { padding: 4px 12px 12px; display: grid; gap: 8px; }
+    button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+    button:hover { border-color: #2dd4bf; color: #0d9488; }
+    button.primary { background: #0d9488; border-color: #0d9488; color: #fff; }
+    button.primary:hover { background: #0b7f75; color: #fff; }
+    button span { font-size: 18px; }
+    button small { display: block; font-weight: 400; font-size: 11.5px; opacity: .85; }
+    #err { display: none; margin: 0; padding: 8px 10px; border-radius: 10px; background: #fef3c7; color: #92400e; font-size: 12px; }
+    footer { padding: 8px 16px 12px; border-top: 1px solid #e2e8f0; color: #475569; font-size: 11px; }
+    kbd { padding: 1px 5px; border: 1px solid #cbd5e1; border-bottom-width: 2px; border-radius: 5px; font: 11px ui-monospace, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="">
+    <div><b>Spread Studio</b><small>by Spread Apps™</small></div>
+  </header>
+  <main>
+    <button id="shot" class="primary" type="button"><span>📸</span><div>Screenshot this page<small>Opens it in the editor — add arrows, blur, background</small></div></button>
+    <button id="record" type="button"><span>🎥</span><div>Record my screen<small>A tab, a window or the whole screen</small></div></button>
+    <button id="short" type="button"><span>🎬</span><div>Make a Short<small>Videos + photos → Short or Reel</small></div></button>
+    <p id="err" role="alert"></p>
+  </main>
+  <footer>Shortcut: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> · Nothing is uploaded.</footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

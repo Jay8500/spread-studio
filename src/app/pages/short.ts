@@ -84,11 +84,19 @@ const MAX_SECONDS = 180;
             </div>
 
             @if (result(); as r) {
-              <div class="panel mt-4" role="status">
-                <p class="flex items-center gap-2 font-bold text-good"><svg lucideIcon="circle-check" [size]="18" /> Your video is ready</p>
+              <div id="result" class="panel mt-4 scroll-mt-24" role="status">
+                @if (outdated()) {
+                  <p class="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="alert">
+                    <b>You changed something after making this video</b> (clips, photo time, text or style). This video is the old one —
+                    press <b>Make my video</b> again to include your changes.
+                  </p>
+                  <button type="button" class="btn btn-primary mt-3" [disabled]="!canMake() || mode() !== 'idle'" (click)="make()"><svg lucideIcon="sparkles" [size]="16" /> Make my video again</button>
+                } @else {
+                  <p class="flex items-center gap-2 font-bold text-good"><svg lucideIcon="circle-check" [size]="18" /> Your video is ready</p>
+                }
                 <video class="mt-3 max-h-[50vh] w-full rounded-xl bg-slate-900" [src]="r.url" controls playsinline></video>
                 <div class="mt-3 flex flex-wrap items-center gap-2">
-                  <button type="button" class="btn btn-primary" (click)="save()"><svg lucideIcon="download" [size]="16" /> Download ({{ r.ext.toUpperCase() }}, {{ r.size }})</button>
+                  <button type="button" class="btn" [class.btn-primary]="!outdated()" [class.btn-ghost]="outdated()" (click)="save()"><svg lucideIcon="download" [size]="16" /> {{ outdated() ? 'Download old video' : 'Download' }} ({{ r.ext.toUpperCase() }}, {{ r.size }})</button>
                   <span class="hint">Upload it to YouTube Shorts, Instagram Reels or WhatsApp like any phone video.</span>
                 </div>
               </div>
@@ -106,7 +114,11 @@ const MAX_SECONDS = 180;
                 @for (c of clips(); track c.id; let i = $index; let last = $last) {
                   <li class="rounded-xl border border-line p-3">
                     <div class="flex items-center gap-2">
-                      <svg [lucideIcon]="c.kind === 'video' ? 'film' : 'image'" [size]="16" class="text-brand" />
+                      @if (c.kind === 'image') {
+                        <img [src]="c.url" alt="" class="size-11 shrink-0 rounded-lg border border-line object-cover" />
+                      } @else {
+                        <video [src]="c.url + '#t=0.5'" muted playsinline preload="metadata" class="size-11 shrink-0 rounded-lg border border-line bg-slate-900 object-cover"></video>
+                      }
                       <span class="min-w-0 flex-1 truncate text-sm font-semibold" [title]="c.name">{{ c.name }}</span>
                       <button type="button" class="rounded-lg p-1.5 text-muted hover:bg-slate-100 disabled:opacity-30" [disabled]="i === 0" (click)="move(i, -1)" aria-label="Move up"><svg lucideIcon="chevron-up" [size]="16" /></button>
                       <button type="button" class="rounded-lg p-1.5 text-muted hover:bg-slate-100 disabled:opacity-30" [disabled]="last" (click)="move(i, 1)" aria-label="Move down"><svg lucideIcon="chevron-down" [size]="16" /></button>
@@ -119,7 +131,15 @@ const MAX_SECONDS = 180;
                       </div>
                       <p class="hint mt-1">Using {{ clockOf(lengthOf(c)) }} of {{ clockOf(c.duration) }}</p>
                     } @else {
-                      <label class="mt-2 block text-xs">Show for (seconds)<input class="input mt-1" type="number" min="1" max="20" step="0.5" [value]="c.end" (change)="setImageSeconds(c.id, $event)" /></label>
+                      <p class="mt-2 text-xs font-semibold">How long to show this photo — you choose</p>
+                      <div class="mt-1.5 flex flex-wrap items-center gap-1.5">
+                        @for (sec of photoSeconds; track sec) {
+                          <button type="button" class="chip min-h-8! px-3!" [attr.aria-pressed]="c.end === sec" (click)="setPhotoSeconds(c.id, sec)">{{ sec }}s</button>
+                        }
+                        <label class="flex items-center gap-1.5 text-xs text-muted">or
+                          <input class="input w-20! min-h-8!" type="number" min="1" max="20" step="0.5" [value]="c.end" (change)="setImageSeconds(c.id, $event)" aria-label="Seconds to show this photo" /> sec
+                        </label>
+                      </div>
                     }
                   </li>
                 }
@@ -365,8 +385,14 @@ export class Short implements OnDestroy {
     this.clips.update((cs) => cs.map((c) => (c.id === id ? { ...c, end: clamp(v, c.start + 0.1, c.duration) } : c)));
   }
 
+  protected readonly photoSeconds = [2, 3, 5, 8];
+
   protected setImageSeconds(id: number, e: Event): void {
-    const v = clamp(Number(this.val(e)), 1, 20);
+    this.setPhotoSeconds(id, Number(this.val(e)) || 3);
+  }
+
+  protected setPhotoSeconds(id: number, sec: number): void {
+    const v = clamp(sec, 1, 20);
     this.clips.update((cs) => cs.map((c) => (c.id === id ? { ...c, duration: v, end: v } : c)));
   }
 
@@ -444,12 +470,26 @@ export class Short implements OnDestroy {
     await this.play('preview');
   }
 
+  /** Everything that changes the video. If it differs from what was made, the result is outdated. */
+  private readonly specKey = computed(() => JSON.stringify([
+    this.clips().map((c) => [c.id, c.start, c.end]), this.shape(), this.fit(), this.quality(), this.title(),
+    this.captions().map((c) => [c.text, c.from, c.to]), this.capPos(), this.capBig(), this.logoUrl(), this.logoCorner(),
+    this.keepSound(), this.music()?.url ?? '', this.musicVolume(), this.watermark(),
+  ]));
+  private readonly madeKey = signal('');
+  protected readonly outdated = computed(() => !!this.result() && this.madeKey() !== this.specKey());
+
   protected async make(): Promise<void> {
     const old = this.result();
     if (old) URL.revokeObjectURL(old.url);
     this.result.set(null);
+    const key = this.specKey();
     const out = await this.play('export');
-    if (out) this.result.set({ ...out, url: URL.createObjectURL(out.blob), size: sizeLabel(out.blob.size) });
+    if (out) {
+      this.madeKey.set(key);
+      this.result.set({ ...out, url: URL.createObjectURL(out.blob), size: sizeLabel(out.blob.size) });
+      setTimeout(() => document.getElementById('result')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
   }
 
   private async play(mode: 'preview' | 'export'): Promise<{ blob: Blob; ext: string } | null> {

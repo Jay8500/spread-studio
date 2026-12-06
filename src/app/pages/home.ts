@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { EXTENSION_URL, SOURCE_URL } from '../core/links';
 import { Icon } from '../shared/icon';
 import { SiteFooter, SiteHeader } from '../shared/site-chrome';
 
@@ -49,6 +50,50 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
         <p class="hint mt-2 text-center">No sound — captions explain each step.</p>
       </section>
 
+      <!-- Ways to get it -->
+      <section id="get" class="mx-auto max-w-6xl px-4 pt-16">
+        <p class="eyebrow text-center">Get Spread Studio</p>
+        <h2 class="mt-2 text-center text-2xl font-extrabold sm:text-3xl">Three ways to use it — all free</h2>
+        <div class="mt-8 grid gap-4 lg:grid-cols-3">
+          <div class="card p-5">
+            <p class="text-2xl" aria-hidden="true">🌐</p>
+            <h3 class="mt-2 text-lg font-extrabold">1 · Just open the website</h3>
+            <p class="mt-1 text-sm text-muted">Nothing to download. Works on laptop and phone.</p>
+            <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm">
+              <li>Go to <b>studio.spreadapps.in</b></li>
+              <li>Pick a tool and start</li>
+            </ol>
+            <span class="mt-4 inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-good">Ready now</span>
+          </div>
+          <div class="card p-5">
+            <p class="text-2xl" aria-hidden="true">📲</p>
+            <h3 class="mt-2 text-lg font-extrabold">2 · Install it like an app</h3>
+            <p class="mt-1 text-sm text-muted">Get an icon on your desktop or home screen. Opens fast and works <b>without internet</b>.</p>
+            <ul class="mt-3 space-y-1.5 text-sm">
+              <li><b>Chrome / Edge (laptop):</b> click the <b>install icon</b> at the right end of the address bar → <b>Install</b>.</li>
+              <li><b>Android:</b> Chrome menu <b>⋮</b> → <b>Add to Home screen</b> → <b>Install</b>.</li>
+              <li><b>iPhone / iPad:</b> Safari <b>Share</b> button → <b>Add to Home Screen</b>.</li>
+            </ul>
+            <span class="mt-4 inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-good">Ready now</span>
+          </div>
+          <div class="card border-brand-3 p-5">
+            <p class="text-2xl" aria-hidden="true">🧩</p>
+            <h3 class="mt-2 text-lg font-extrabold">3 · Chrome extension</h3>
+            <p class="mt-1 text-sm text-muted">One click screenshots any web page and opens it in the editor. Shortcut: <b>Alt + Shift + S</b>.</p>
+            <ol class="mt-3 list-decimal space-y-1 pl-5 text-sm">
+              <li>Open the Chrome Web Store page and click <b>Add to Chrome</b></li>
+              <li>Click the 🧩 puzzle icon → <b>pin</b> Spread Studio</li>
+              <li>On any page, click the icon → <b>Screenshot this page</b></li>
+            </ol>
+            @if (extensionUrl) {
+              <a [href]="extensionUrl" target="_blank" rel="noopener" class="btn btn-primary btn-sm mt-4">Add to Chrome — free <svg lucideIcon="arrow-up-right" [size]="14" /></a>
+            } @else {
+              <span class="mt-4 inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-800">Coming soon to the Chrome Web Store</span>
+            }
+          </div>
+        </div>
+      </section>
+
       <!-- How to use -->
       <section id="how" class="mx-auto max-w-4xl px-4 pt-16">
         <p class="eyebrow">How to use</p>
@@ -91,6 +136,37 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
         </div>
       </section>
 
+      <!-- Offices -->
+      <section id="office" class="mx-auto max-w-4xl px-4 pt-16">
+        <p class="eyebrow">For offices and teams</p>
+        <h2 class="mt-2 text-2xl font-extrabold sm:text-3xl">Use it inside your company — with or without internet</h2>
+        <p class="mt-2 text-muted">Make demo videos and marked-up screenshots of your own internal software. Nothing is sent outside your computers.</p>
+        <div class="mt-6 grid gap-4 sm:grid-cols-3">
+          <div class="card p-5">
+            <p class="font-extrabold">🌐 Office with internet</p>
+            <p class="mt-2 text-sm text-muted">Just open studio.spreadapps.in. Your screens, videos and screenshots stay on each computer — nothing is uploaded.</p>
+          </div>
+          <div class="card p-5">
+            <p class="font-extrabold">📶 Internet only sometimes</p>
+            <p class="mt-2 text-sm text-muted">Open the site once while online and <b>install it like an app</b> (see above). After that it works with the internet off.</p>
+          </div>
+          <div class="card p-5">
+            <p class="font-extrabold">🔒 No internet at all</p>
+            <p class="mt-2 text-sm text-muted">Your IT team can host their own copy on an internal server. It is just a folder of web files — no database, no server code.</p>
+          </div>
+        </div>
+        <details class="card mt-4 p-5">
+          <summary class="cursor-pointer font-bold">For IT teams: host your own copy (offline network)</summary>
+          <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-muted">
+            <li>On a computer with internet, download the code from <a [href]="sourceUrl" target="_blank" rel="noopener" class="font-semibold text-brand underline">GitHub</a> and run <code class="rounded bg-slate-100 px-1">npm install</code> then <code class="rounded bg-slate-100 px-1">npm run build</code>.</li>
+            <li>Copy the folder <code class="rounded bg-slate-100 px-1">dist/studio/browser</code> to your internal web server (IIS, nginx, Apache — any).</li>
+            <li>Send every unknown address to <code class="rounded bg-slate-100 px-1">index.html</code> (single-page app).</li>
+            <li>Serve it over <b>HTTPS</b> (or open it on <code class="rounded bg-slate-100 px-1">localhost</code>) — browsers allow screen recording only on secure pages.</li>
+          </ol>
+          <p class="hint mt-3">The "Write to us" box needs internet; everything else works fully offline.</p>
+        </details>
+      </section>
+
       <!-- Free / Pro -->
       <section id="pricing" class="mx-auto max-w-4xl px-4 pt-16">
         <h2 class="text-center text-2xl font-extrabold sm:text-3xl">Free to use</h2>
@@ -129,6 +205,9 @@ import { SiteFooter, SiteHeader } from '../shared/site-chrome';
   `,
 })
 export class Home {
+  protected readonly extensionUrl = EXTENSION_URL;
+  protected readonly sourceUrl = SOURCE_URL;
+
   protected readonly tools = [
     { path: '/short', icon: 'film', title: 'Make a Short', text: 'Turn videos and photos into a vertical Short or Reel.', points: ['Tall 9:16, square or wide', 'Title, captions, your logo', 'Background music'] },
     { path: '/record', icon: 'monitor', title: 'Record screen', text: 'Record a tab, a window or the whole screen.', points: ['Your voice + screen sound', 'Download right away', 'Send it to "Make a Short"'] },
@@ -183,6 +262,8 @@ export class Home {
     { q: 'Is it really free?', a: 'Yes. All three tools are free with no signup. A Pro plan with extra styles is coming later — the free tools will stay free.' },
     { q: 'Do you upload my videos or pictures?', a: 'No. Everything is made inside your own browser. Nothing is sent to us or anyone else.' },
     { q: 'Does it work on my phone?', a: 'Make a Short and Pretty screenshot work on phones. Screen recording needs a laptop or desktop, because phones do not let websites record the screen — use your phone\'s own screen recorder, then make a Short from that video.' },
+    { q: 'Do I need to download anything?', a: 'No. Open the website and use it. If you want an icon, install it like an app from your browser. A Chrome extension for one-click screenshots is coming to the Chrome Web Store.' },
+    { q: 'Does it work without internet?', a: 'Yes, after the first visit. Open studio.spreadapps.in once while online (or install it like an app), and it keeps working with the internet off. Offices with no internet at all can host their own copy — see "For offices and teams".' },
     { q: 'Which browser should I use?', a: 'Chrome or Edge work best. Firefox and Safari work for most things.' },
     { q: 'What file do I get?', a: 'Videos come out as MP4 where your browser supports it (newer Chrome, Edge and Safari), otherwise WebM. YouTube, Instagram, WhatsApp and LinkedIn accept both. Screenshots are PNG.' },
     { q: 'Why does "Make my video" take as long as the video?', a: 'Your browser plays the video through once while recording it — that is how it stays on your device with no upload. A 30-second Short takes about 30 seconds.' },
