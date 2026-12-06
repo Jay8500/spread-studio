@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Spread Studio — Pretty screenshots & Shorts",
-  "short_name": "Spread Studio",
+  "short_name": "SpreadStudio",
   "version": "0.1.0",
   "description": "One click: screenshot this page and make it pretty — background, arrows, boxes, text, blur. Plus screen recording and Shorts.",
   "homepage_url": "https://studio.spreadapps.in/",
